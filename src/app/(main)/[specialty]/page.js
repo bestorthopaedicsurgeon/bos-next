@@ -32,7 +32,8 @@ const BASE_URL =
 // Only the known subspecialty slugs resolve; anything else 404s at the routing
 // layer (so this flat segment never acts as a catch-all).
 export const dynamicParams = false;
-export const revalidate = 3600;
+// Daily, plus immediately on doctor mutations via revalidateDoctorContent().
+export const revalidate = 86400;
 
 export function generateStaticParams() {
   return seoSubspecialties.map((s) => ({ specialty: s.slug }));

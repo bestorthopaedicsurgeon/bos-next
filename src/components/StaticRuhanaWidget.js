@@ -15,8 +15,11 @@ const PHONE_QUERY = "(max-width: 520px), (max-height: 520px) and (pointer: coars
 const loadAnamSdk = () => import("@anam-ai/js-sdk");
 
 // Anam signs the idle clip URL for one hour, so it is fetched at runtime.
-const fetchPreviewVideoUrl = async () => {
-  const response = await fetch("/api/isla/preview");
+// The response is shared through the CDN; `fresh` skips that copy.
+const fetchPreviewVideoUrl = async (fresh = false) => {
+  const response = await fetch(
+    fresh ? `/api/isla/preview?fresh=${Date.now()}` : "/api/isla/preview",
+  );
   if (!response.ok) return null;
   const { videoUrl } = await response.json();
   return videoUrl || null;
@@ -176,7 +179,7 @@ export default function StaticRuhanaWidget({
       if (refreshing || cancelled) return;
       refreshing = true;
       const resumeAt = video.currentTime;
-      const url = await fetchPreviewVideoUrl().catch(() => null);
+      const url = await fetchPreviewVideoUrl(true).catch(() => null);
       if (cancelled || !url) return;
       video.src = url;
       video.currentTime = resumeAt;

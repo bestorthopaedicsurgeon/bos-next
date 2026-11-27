@@ -19,7 +19,7 @@ import { getFeaturedDoctors } from "@/lib/data/publicData";
 import React from "react";
 
 // Same refresh as the homepage, which shares the featured surgeon lineup.
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 const AboutPage = async () => {
   const featuredDoctors = await getFeaturedDoctors();

@@ -290,6 +290,7 @@ export function revalidateDoctorContent(slug) {
   try {
     revalidatePath("/");
     revalidatePath("/about"); // shares the homepage's featured surgeons
+    revalidatePath("/surgeons"); // the A to Z surgeon index
     if (slug) {
       revalidatePath(`/doctor/${slug}`);
     } else {

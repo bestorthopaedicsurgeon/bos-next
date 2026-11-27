@@ -10,8 +10,9 @@ import { getAdMediaPublicUrl } from "@/lib/supabase/adUpload";
 
 export const MAX_ADS_PER_PLACEMENT = 2;
 
-// Published campaigns, cached for a minute and refreshed immediately when an
-// administrator changes a campaign (revalidateTag("ads")). The cache stores
+// Published campaigns, cached for five minutes and refreshed immediately when
+// an administrator changes a campaign (revalidateTag("ads")). Schedules are
+// still checked against the current time on every request. The cache stores
 // JSON, so dates come back as strings; the selection rules handle that.
 const loadCampaigns = unstable_cache(
   async () =>
@@ -31,7 +32,7 @@ const loadCampaigns = unstable_cache(
       orderBy: [{ priority: "desc" }, { createdAt: "asc" }],
     }),
   ["bos-active-ad-campaigns"],
-  { revalidate: 60, tags: ["ads"] },
+  { revalidate: 300, tags: ["ads"] },
 );
 
 export async function getServableCampaign(placementKey, context = {}) {

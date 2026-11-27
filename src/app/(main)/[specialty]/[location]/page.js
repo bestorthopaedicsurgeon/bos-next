@@ -30,7 +30,8 @@ const BASE_URL =
   "https://www.bestorthopaedicsurgeon.com.au";
 
 export const dynamicParams = false;
-export const revalidate = 3600;
+// Daily, plus immediately on doctor mutations via revalidateDoctorContent().
+export const revalidate = 86400;
 
 export async function generateStaticParams() {
   const combos = await getValidSubLocCombos();

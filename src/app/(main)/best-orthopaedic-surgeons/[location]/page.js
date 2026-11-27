@@ -24,9 +24,9 @@ const BASE_URL =
   process.env.NEXT_PUBLIC_BASE_URL ||
   "https://www.bestorthopaedicsurgeon.com.au";
 
-// Prerendered per location, refreshed hourly and on doctor mutations via
+// Prerendered per location, refreshed daily and on doctor mutations via
 // revalidateDoctorContent(). Mirrors the [specialty] pages setup.
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export function generateStaticParams() {
   return seoLocations.map((loc) => ({ location: loc.slug }));

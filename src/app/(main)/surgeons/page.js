@@ -12,8 +12,9 @@ import { LinkPillsSection } from "@/components/seo/LinkPillsSection";
 import { SurgeonIndexSection } from "@/components/seo/SurgeonIndexSection";
 import { getPublicDoctorLinks } from "@/lib/data/publicData";
 
-// Refresh so profiles added between deployments appear in the A to Z list.
-export const revalidate = 21600; // 6 hours
+// Daily, plus immediately on doctor mutations via revalidateDoctorContent(),
+// so new profiles appear in the A to Z list straight away.
+export const revalidate = 86400;
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_BASE_URL ||

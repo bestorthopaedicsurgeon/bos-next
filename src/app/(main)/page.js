@@ -11,9 +11,9 @@ import { seoSubspecialties } from "@/lib/constants/seoSubspecialties";
 import Image from "next/image";
 import AdSlot from "@/components/ads/AdSlot";
 
-// Prerendered with hourly refresh; doctor and blog mutations revalidate this
+// Prerendered with a daily refresh; doctor and blog mutations revalidate this
 // page directly, so content changes still appear immediately.
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export const metadata = {
   // Keyword map: "orthopaedic surgeon near me" (home already ranks for it),
